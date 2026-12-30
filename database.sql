@@ -74,6 +74,7 @@ CREATE TABLE dang_ky (
     ngay_ket_thuc  DATE          NOT NULL,             -- ngay cuoi cung con duoc tap
     gia_goi        DECIMAL(12,0) NOT NULL,             -- gia tai thoi diem dang ky
     phi_pt         DECIMAL(12,0) NOT NULL DEFAULT 0,   -- tong phi PT = phi_thang x so_thang
+    trang_thai     ENUM('Hiệu lực','Đã hủy') NOT NULL DEFAULT 'Hiệu lực',  -- con han hay khong thi tinh tu ngay_ket_thuc
     FOREIGN KEY (ma_hoi_vien) REFERENCES hoi_vien(ma_hoi_vien),
     FOREIGN KEY (ma_goi) REFERENCES goi_tap(ma_goi),
     FOREIGN KEY (ma_pt) REFERENCES huan_luyen_vien(ma_pt)
@@ -168,9 +169,9 @@ INSERT INTO goi_tap VALUES
 
 -- HV0001 dang tap co PT, HV0002 sap het han, HV0003 da het han
 INSERT INTO dang_ky VALUES
-('DK000001','HV0001','GT0002','PT0002','2026-12-01','2026-12-01','2027-02-28',1350000,3600000),
-('DK000002','HV0002','GT0001',NULL,    '2026-12-05','2026-12-05','2027-01-04', 500000,0),
-('DK000003','HV0003','GT0001',NULL,    '2026-09-20','2026-09-20','2026-10-19', 500000,0);
+('DK000001','HV0001','GT0002','PT0002','2026-12-01','2026-12-01','2027-02-28',1350000,3600000,'Hiệu lực'),
+('DK000002','HV0002','GT0001',NULL,    '2026-12-05','2026-12-05','2027-01-04', 500000,0,'Hiệu lực'),
+('DK000003','HV0003','GT0001',NULL,    '2026-09-20','2026-09-20','2026-10-19', 500000,0,'Hiệu lực');
 
 INSERT INTO thanh_toan VALUES
 ('TT000001','DK000001','NV0002',4950000,'Chuyển khoản','2026-12-01 09:15:00'),
