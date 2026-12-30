@@ -1,0 +1,6 @@
+# Thong nhat xuong dong tren moi may, tranh xung dot gia khi gop
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
